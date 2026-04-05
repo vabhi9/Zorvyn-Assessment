@@ -1,0 +1,25 @@
+{
+  "name": "finance-backend",
+  "version": "1.0.0",
+  "description": "Zorvyn Internship Assessment",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "start",
+    "start": "node src/index.js"
+  },
+  "keywords": [
+    "Zorvyn"
+  ],
+  "author": "Abhinav",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.4.0",
+    "express": "^5.2.1",
+    "express-validator": "^7.3.2",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.3.3"
+  }
+}
