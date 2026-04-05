@@ -94,7 +94,7 @@ const updateRecord = asyncHandler(async (req, res) => {
         throw new ApiError(404, 'Record not found');
     }
 
-    if (record.userId.toString() !== req.user.id) {
+    if (record.userId.toString() === req.user.id) {
         throw new ApiError(403, 'Not allowed');
     }
 
