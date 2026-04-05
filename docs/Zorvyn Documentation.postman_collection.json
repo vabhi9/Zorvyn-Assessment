@@ -1,0 +1,1447 @@
+{
+  "info": {
+    "_postman_id": "05176f99-b80e-4824-8a30-b0bb2992b745",
+    "name": "Zorvyn Documentation",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52726240",
+    "_collection_link": "https://go.postman.co/collection/52726240-05176f99-b80e-4824-8a30-b0bb2992b745?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Authentication",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"abhinav.admin@zorvyn.com\",\r\n    \"password\": \"zorvyn@1234\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Authentication",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\": \"abhinav.admin@zorvyn.com\",\r\n    \"password\": \"zorvyn@1234\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/auth/login",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Set-Cookie",
+                  "value": "token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZDI3MjkxOWI3ZTA2NzcxM2U4ZWRiOSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc3NTQyMTc0MCwiZXhwIjoxNzc1NTA4MTQwfQ.UpfMM0HlUtzVCy5Dktwcc4IslvHXB9A7k2FN1_hyPhU; Path=/; HttpOnly; SameSite=Strict"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "273"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"111-J/RzsHY2okimVREwogfZlKvCihE\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 05 Apr 2026 20:42:20 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"statusCode\": 200,\n    \"data\": {\n        \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5ZDI3MjkxOWI3ZTA2NzcxM2U4ZWRiOSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc3NTQyMTc0MCwiZXhwIjoxNzc1NTA4MTQwfQ.UpfMM0HlUtzVCy5Dktwcc4IslvHXB9A7k2FN1_hyPhU\"\n    },\n    \"message\": \"Login successful\",\n    \"success\": true\n}"
+            }
+          ]
+        }
+      ],
+      "description": "Authentication"
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Create New User",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"fullName\":{\r\n        \"firstName\": \"Sandesh\",\r\n        \"lastName\" : \"Chauhan\"\r\n    },\r\n    \"email\": \"sandesh.chauhan@gmail.com\",\r\n    \"password\": \"sandesh@123\",\r\n    \"role\": \"analyst\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/registerNewuser",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "registerNewuser"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Create New User",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"fullName\":{\r\n        \"firstName\": \"mahesh\",\r\n        \"lastName\" : \"Bhatt\"\r\n    },\r\n    \"email\": \"mahesh.bhatt@gmail.com\",\r\n    \"password\": \"mahesh@123\",\r\n    \"role\": \"analyst\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/registerNewuser",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "registerNewuser"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "397"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"18d-jQaXUzQEbG2yja7b2sCTLvMc31Q\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 05 Apr 2026 20:42:10 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"statusCode\": 201,\n    \"data\": {\n        \"fullName\": {\n            \"firstName\": \"mahesh\",\n            \"lastName\": \"Bhatt\"\n        },\n        \"email\": \"mahesh.bhatt@gmail.com\",\n        \"password\": \"$2b$10$vT5AD43ojomgJFjd11nWf.qQ4zRnrsAe.28Oz2p5XvWw.noodrxe2\",\n        \"role\": \"analyst\",\n        \"status\": \"active\",\n        \"_id\": \"69d2c922fd68b75189799bd9\",\n        \"createdAt\": \"2026-04-05T20:42:10.421Z\",\n        \"updatedAt\": \"2026-04-05T20:42:10.421Z\",\n        \"__v\": 0\n    },\n    \"message\": \"User registered successfully\",\n    \"success\": true\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get All Users",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"abhinav.admin@zorvyn.com\",\r\n    \"password\": \"zorvyn@1234\"\r\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/getAllUsers",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "getAllUsers"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get All Users",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/getAllUsers",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "getAllUsers"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "893"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"37d-J3y2kJf+wBYgL82lAv4oVWia0Gs\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 05 Apr 2026 20:38:58 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"statusCode\": 200,\n    \"data\": {\n        \"result\": {\n            \"data\": [\n                {\n                    \"fullName\": {\n                        \"firstName\": \"Test\",\n                        \"lastName\": \"User2\"\n                    },\n                    \"_id\": \"69d273039b7e067713e8edbf\",\n                    \"email\": \"testuser2@test.com\",\n                    \"role\": \"viewer\",\n                    \"status\": \"active\",\n                    \"createdAt\": \"2026-04-05T14:34:43.796Z\",\n                    \"updatedAt\": \"2026-04-05T14:34:43.796Z\",\n                    \"__v\": 0\n                },\n                {\n                    \"fullName\": {\n                        \"firstName\": \"Test\",\n                        \"lastName\": \"User3\"\n                    },\n                    \"_id\": \"69d273169b7e067713e8edc1\",\n                    \"email\": \"testuser3@test.com\",\n                    \"role\": \"analyst\",\n                    \"status\": \"active\",\n                    \"createdAt\": \"2026-04-05T14:35:02.558Z\",\n                    \"updatedAt\": \"2026-04-05T14:35:02.558Z\",\n                    \"__v\": 0\n                },\n                {\n                    \"fullName\": {\n                        \"firstName\": \"Sandesh\",\n                        \"lastName\": \"Chauhan\"\n                    },\n                    \"_id\": \"69d2ba19e8462f9f9e1694a6\",\n                    \"email\": \"sandesh.chauhan@gmail.com\",\n                    \"role\": \"viewer\",\n                    \"status\": \"active\",\n                    \"createdAt\": \"2026-04-05T19:38:01.721Z\",\n                    \"updatedAt\": \"2026-04-05T19:40:46.593Z\",\n                    \"__v\": 0\n                }\n            ],\n            \"pagination\": {\n                \"totalRecords\": 3,\n                \"totalPages\": 1,\n                \"currentPage\": 1,\n                \"limit\": 10\n            }\n        }\n    },\n    \"message\": \"Users fetched successfully\",\n    \"success\": true\n}"
+            }
+          ]
+        },
+        {
+          "name": "Modify Role",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"role\": \"viewer\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/updaterole/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "updaterole",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "69d2ba19e8462f9f9e1694a6"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Modify Role",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"role\": \"viewer\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/updaterole/:id",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "updaterole",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "69d2ba19e8462f9f9e1694a6"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "325"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"145-Fr6o0bJjc1wNEqffo0JENoU0nmM\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 05 Apr 2026 20:39:58 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"statusCode\": 200,\n    \"data\": {\n        \"fullName\": {\n            \"firstName\": \"Sandesh\",\n            \"lastName\": \"Chauhan\"\n        },\n        \"_id\": \"69d2ba19e8462f9f9e1694a6\",\n        \"email\": \"sandesh.chauhan@gmail.com\",\n        \"role\": \"viewer\",\n        \"status\": \"active\",\n        \"createdAt\": \"2026-04-05T19:38:01.721Z\",\n        \"updatedAt\": \"2026-04-05T20:39:57.998Z\",\n        \"__v\": 0\n    },\n    \"message\": \"Role updated successfully\",\n    \"success\": true\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Status",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"status\": \"inactive\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/admin/updatestatus/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "updatestatus",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "69d2ba19e8462f9f9e1694a6"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Update Status",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"status\": \"inactive\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/updatestatus/:id",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "updatestatus",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "69d2ba19e8462f9f9e1694a6"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "329"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"149-o4S66TMD2Vt79LWupsFeadlwS/g\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 05 Apr 2026 20:40:14 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"statusCode\": 200,\n    \"data\": {\n        \"fullName\": {\n            \"firstName\": \"Sandesh\",\n            \"lastName\": \"Chauhan\"\n        },\n        \"_id\": \"69d2ba19e8462f9f9e1694a6\",\n        \"email\": \"sandesh.chauhan@gmail.com\",\n        \"role\": \"viewer\",\n        \"status\": \"inactive\",\n        \"createdAt\": \"2026-04-05T19:38:01.721Z\",\n        \"updatedAt\": \"2026-04-05T20:40:14.295Z\",\n        \"__v\": 0\n    },\n    \"message\": \"Status updated successfully\",\n    \"success\": true\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/admin/delete/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "delete",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "69d2a7e168c677a830c92035"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Delete User",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/admin/delete/:id",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "delete",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "69d273039b7e067713e8edbf"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "83"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"53-dO6GuTu6DvQ3ZNQatP66+wKYVcQ\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 05 Apr 2026 20:41:28 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"statusCode\": 200,\n    \"data\": null,\n    \"message\": \"User deleted successfully\",\n    \"success\": true\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Finance",
+      "item": [
+        {
+          "name": "Get Finance Records",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/finance/getRecords",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "finance",
+                "getRecords"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get Finance Records",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/finance/getRecords",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "finance",
+                    "getRecords"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "398"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"18e-DQTzB2DGIU7FCbIu21drUhXyu4Y\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 05 Apr 2026 19:51:12 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"statusCode\": 200,\n    \"data\": {\n        \"result\": {\n            \"data\": [\n                {\n                    \"_id\": \"69d2bd10e8462f9f9e1694b5\",\n                    \"userId\": \"69d2ba19e8462f9f9e1694a6\",\n                    \"amount\": 3472,\n                    \"type\": \"expense\",\n                    \"category\": \"food\",\n                    \"date\": \"2026-04-05T19:05:00.781Z\",\n                    \"notes\": \"Today I spent Rs. 3472 on Food\",\n                    \"isDeleted\": false,\n                    \"__v\": 0\n                }\n            ],\n            \"pagination\": {\n                \"totalRecords\": 1,\n                \"totalPages\": 1,\n                \"currentPage\": 1,\n                \"limit\": 10\n            }\n        }\n    },\n    \"message\": \"Records fetched successfully\",\n    \"success\": true\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create Financial Record",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"userId\": \"69d2ba19e8462f9f9e1694a6\",\r\n    \"amount\": 3472,\r\n    \"type\": \"expense\",\r\n    \"category\": \"food\",\r\n    \"notes\": \"Today I spent Rs. 3472 on Food\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/finance/createRecords",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "finance",
+                "createRecords"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Create Financial Record",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"userId\": \"69d2ba19e8462f9f9e1694a6\",\r\n    \"amount\": 3472,\r\n    \"type\": \"expense\",\r\n    \"category\": \"food\",\r\n    \"notes\": \"Today I spent Rs. 3472 on Food\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/finance/createRecords",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "finance",
+                    "createRecords"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "301"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"12d-9lqLQaMZp6YR8g00Bw+lv0nBW3A\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 05 Apr 2026 19:50:40 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"statusCode\": 201,\n    \"data\": {\n        \"userId\": \"69d2ba19e8462f9f9e1694a6\",\n        \"amount\": 3472,\n        \"type\": \"expense\",\n        \"category\": \"food\",\n        \"date\": \"2026-04-05T19:05:00.781Z\",\n        \"notes\": \"Today I spent Rs. 3472 on Food\",\n        \"isDeleted\": false,\n        \"_id\": \"69d2bd10e8462f9f9e1694b5\",\n        \"__v\": 0\n    },\n    \"message\": \"Record created successfully\",\n    \"success\": true\n}"
+            }
+          ]
+        },
+        {
+          "name": "Unsuccessful Attempt",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/finance/updateRecords/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "finance",
+                "updateRecords",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "69d2b08c68c677a830c92049"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Unsuccessful Attempt",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"amount\": 17300\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/finance/updateRecords/:id",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "finance",
+                    "updateRecords",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "69d2c22ae8462f9f9e1694d2"
+                    }
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "70"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"46-IUQigjz8drhMyRJxnenvVFKmy5E\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 05 Apr 2026 20:15:50 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"statusCode\": 403,\n    \"data\": null,\n    \"message\": \"Not allowed\",\n    \"success\": false\n}"
+            }
+          ]
+        },
+        {
+          "name": "Custom",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"userId\": \"69d2ba19e8462f9f9e1694a6\",\r\n    \"amount\": 1250,\r\n    \"type\": \"expense\",\r\n    \"category\": \"food\",\r\n    \"notes\": \"Today I spent Rs. 1250 on Food\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/finance/createRecords",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "finance",
+                "createRecords"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Custom",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"userId\": \"69d2ba19e8462f9f9e1694a6\",\r\n    \"amount\": 14000,\r\n    \"type\": \"income\",\r\n    \"category\": \"Salary\",\r\n    \"notes\": \"Salary Credited\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/finance/createRecords",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "finance",
+                    "createRecords"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "288"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"120-5j7umMQYupf+vzLI8hL2hodFiHs\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 05 Apr 2026 20:19:00 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"statusCode\": 201,\n    \"data\": {\n        \"userId\": \"69d2ba19e8462f9f9e1694a6\",\n        \"amount\": 14000,\n        \"type\": \"income\",\n        \"category\": \"Salary\",\n        \"date\": \"2026-04-05T19:05:00.781Z\",\n        \"notes\": \"Salary Credited\",\n        \"isDeleted\": false,\n        \"_id\": \"69d2c3b4e8462f9f9e1694da\",\n        \"__v\": 0\n    },\n    \"message\": \"Record created successfully\",\n    \"success\": true\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete Financial Record",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/finance/deleteRecords/:id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "finance",
+                "deleteRecords",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "69d2bd10e8462f9f9e1694b5"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Delete Financial Record",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/finance/deleteRecords/:id",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "finance",
+                    "deleteRecords",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "69d2bd10e8462f9f9e1694b5"
+                    }
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "75"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4b-30tdaNqd8QUrI+HG6G2onRLvhgg\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 05 Apr 2026 19:57:43 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"statusCode\": 404,\n    \"data\": null,\n    \"message\": \"Record not found\",\n    \"success\": false\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Financial record with Limit",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"sandesh.chauhan@gmail.com\",\r\n    \"password\": \"sandesh@123\"\r\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/finance/getRecords/?page=1&limit=2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "finance",
+                "getRecords",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get Financial record with Limit",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\": \"sandesh.chauhan@gmail.com\",\r\n    \"password\": \"sandesh@123\"\r\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/auth/login",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "177"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"b1-QwA2CqCDLQj9F5KtbPHo4JobsU8\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 05 Apr 2026 20:05:15 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"statusCode\": 200,\n    \"data\": {\n        \"result\": {\n            \"data\": [],\n            \"pagination\": {\n                \"totalRecords\": 0,\n                \"totalPages\": 0,\n                \"currentPage\": 1,\n                \"limit\": 2\n            }\n        }\n    },\n    \"message\": \"Records fetched successfully\",\n    \"success\": true\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Financial Record",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"amount\": 19500\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:4000/finance/updateRecords/:id",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "4000",
+              "path": [
+                "finance",
+                "updateRecords",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "69d2c3b4e8462f9f9e1694da"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Update Financial Record",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"amount\": 19500\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:4000/finance/updateRecords/:id",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "4000",
+                  "path": [
+                    "finance",
+                    "updateRecords",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "69d2c3b4e8462f9f9e1694da"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "288"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"120-lJ2PmbJcE6fTQ5yZfWhEajjy1z8\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 05 Apr 2026 20:24:40 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"statusCode\": 200,\n    \"data\": {\n        \"_id\": \"69d2c3b4e8462f9f9e1694da\",\n        \"userId\": \"69d2ba19e8462f9f9e1694a6\",\n        \"amount\": 19500,\n        \"type\": \"income\",\n        \"category\": \"Salary\",\n        \"date\": \"2026-04-05T19:05:00.781Z\",\n        \"notes\": \"Salary Credited\",\n        \"isDeleted\": false,\n        \"__v\": 0\n    },\n    \"message\": \"Record updated successfully\",\n    \"success\": true\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Dashboard Summary (Admin)",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"abhinav.admin@zorvyn.com\",\r\n    \"password\": \"zorvyn@1234\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/dashboard/getDashboard",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "dashboard",
+                "getDashboard"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Dashboard Summary (Admin)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\": \"abhinav.admin@zorvyn.com\",\r\n    \"password\": \"zorvyn@1234\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/dashboard/getDashboard",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "getDashboard"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "501"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1f5-7wGvvkm/tDzCd1gMxAD9zzyvAyw\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 05 Apr 2026 19:59:56 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"statusCode\": 200,\n    \"data\": {\n        \"totalIncome\": 0,\n        \"totalExpense\": 630,\n        \"balance\": -630,\n        \"categoryStats\": [\n            {\n                \"_id\": \"Food\",\n                \"total\": 630\n            }\n        ],\n        \"recentTransactions\": [\n            {\n                \"_id\": \"69d2b08c68c677a830c92049\",\n                \"userId\": \"69d272ef9b7e067713e8edbd\",\n                \"amount\": 630,\n                \"type\": \"expense\",\n                \"category\": \"Food\",\n                \"date\": \"2026-04-05T18:11:33.152Z\",\n                \"notes\": \"Spent Rs. 630 on food\",\n                \"isDeleted\": false,\n                \"__v\": 0\n            }\n        ],\n        \"monthlyTrends\": [\n            {\n                \"_id\": {\n                    \"year\": null,\n                    \"month\": null,\n                    \"type\": \"expense\"\n                },\n                \"total\": 630\n            }\n        ]\n    },\n    \"message\": \"Dashboard data fetched successfully\",\n    \"success\": true\n}"
+            }
+          ]
+        },
+        {
+          "name": "Dashboard Summary (Viewer)",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"sandesh.chauhan@gmail.com\",\r\n    \"password\": \"sandesh@123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/dashboard/getDashboard",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "dashboard",
+                "getDashboard"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Dashboard Summary (Viewer)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\": \"sandesh.chauhan@gmail.com\",\r\n    \"password\": \"sandesh@123\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/dashboard/getDashboard",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "dashboard",
+                    "getDashboard"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "1061"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"425-2/QR3ySFIiHkVFCn3sgl7LutM7E\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Sun, 05 Apr 2026 20:43:44 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"statusCode\": 200,\n    \"data\": {\n        \"totalIncome\": 19500,\n        \"totalExpense\": 1880,\n        \"balance\": 17620,\n        \"categoryStats\": [\n            {\n                \"_id\": \"food\",\n                \"total\": 1250\n            },\n            {\n                \"_id\": \"Food\",\n                \"total\": 630\n            },\n            {\n                \"_id\": \"Salary\",\n                \"total\": 19500\n            }\n        ],\n        \"recentTransactions\": [\n            {\n                \"_id\": \"69d2b08c68c677a830c92049\",\n                \"userId\": \"69d272ef9b7e067713e8edbd\",\n                \"amount\": 630,\n                \"type\": \"expense\",\n                \"category\": \"Food\",\n                \"date\": \"2026-04-05T18:11:33.152Z\",\n                \"notes\": \"Spent Rs. 630 on food\",\n                \"isDeleted\": false,\n                \"__v\": 0\n            },\n            {\n                \"_id\": \"69d2c22ae8462f9f9e1694d2\",\n                \"userId\": \"69d2ba19e8462f9f9e1694a6\",\n                \"amount\": 1250,\n                \"type\": \"expense\",\n                \"category\": \"food\",\n                \"date\": \"2026-04-05T19:05:00.781Z\",\n                \"notes\": \"Today I spent Rs. 1250 on Food\",\n                \"isDeleted\": false,\n                \"__v\": 0\n            },\n            {\n                \"_id\": \"69d2c3b4e8462f9f9e1694da\",\n                \"userId\": \"69d2ba19e8462f9f9e1694a6\",\n                \"amount\": 19500,\n                \"type\": \"income\",\n                \"category\": \"Salary\",\n                \"date\": \"2026-04-05T19:05:00.781Z\",\n                \"notes\": \"Salary Credited\",\n                \"isDeleted\": false,\n                \"__v\": 0\n            }\n        ],\n        \"monthlyTrends\": [\n            {\n                \"_id\": {\n                    \"year\": null,\n                    \"month\": null,\n                    \"type\": \"expense\"\n                },\n                \"total\": 1880\n            },\n            {\n                \"_id\": {\n                    \"year\": null,\n                    \"month\": null,\n                    \"type\": \"income\"\n                },\n                \"total\": 19500\n            }\n        ]\n    },\n    \"message\": \"Dashboard data fetched successfully\",\n    \"success\": true\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
