@@ -2,6 +2,7 @@ import { User } from '../models/user.model.js';
 import { ApiError } from '../utils/ApiError.js';
 import { ApiResponse } from '../utils/ApiResponse.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
+import { paginate } from '../utils/paginate.js';
 
 const registerUser = asyncHandler(async (req, res) => {
     const { fullName, email, password, role } = req.body;
@@ -18,6 +19,8 @@ const registerUser = asyncHandler(async (req, res) => {
 
 const getAllUsers = asyncHandler(async (req, res) => {
     const currentUser = req.user;
+    const { page, limit } = req.query;
+
     let query = {};
 
     if (currentUser.role === 'viewer') {
@@ -31,11 +34,11 @@ const getAllUsers = asyncHandler(async (req, res) => {
     if (currentUser.role === 'admin') {
         query.role = { $in: ['analyst', 'viewer'] };
     }
-    const users = await User.find(query).select('-password');
+    const result = await paginate(User, query, { page, limit });
 
     return res
-        .status(201)
-        .json(new ApiResponse(201, { count: users.length, users }, 'Users fetched successfully'));
+        .status(200)
+        .json(new ApiResponse(200, { count: result.length, result }, 'Users fetched successfully'));
 });
 
 const updateUserStatus = asyncHandler(async (req, res) => {
@@ -79,13 +82,13 @@ const updateUserRole = asyncHandler(async (req, res) => {
 
 const deleteUser = asyncHandler(async (req, res) => {
     const { id } = req.params;
+
     if (!id) {
         throw new ApiError(400, 'User ID is required');
     }
     const user = await User.findByIdAndDelete(id);
 
     if (!user) {
-        // return res.status(404).json({ message: 'User not found' });
         throw new ApiError(404, 'User not found');
     }
 

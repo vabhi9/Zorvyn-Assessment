@@ -4,12 +4,10 @@ import { Finance } from '../models/financial.model.js';
 const getDashboardData = async (user) => {
     const matchStage = { isDeleted: false };
 
-    // 🔐 RBAC: viewer → own data | admin → all data
     if (user.role !== 'admin') {
         matchStage.userId = new mongoose.Types.ObjectId(user.id);
     }
 
-    // 🔹 1. TOTALS (income, expense, balance)
     const totals = await Finance.aggregate([
         { $match: matchStage },
         {
@@ -30,7 +28,6 @@ const getDashboardData = async (user) => {
 
     const balance = totalIncome - totalExpense;
 
-    // 🔹 2. CATEGORY-WISE TOTALS
     const categoryStats = await Finance.aggregate([
         { $match: matchStage },
         {
@@ -41,12 +38,10 @@ const getDashboardData = async (user) => {
         },
     ]);
 
-    // 🔹 3. RECENT ACTIVITY
     const recentTransactions = await Finance.find(matchStage)
         .sort({ createdAt: -1 })
         .limit(5);
 
-    // 🔹 4. MONTHLY TRENDS
     const monthlyTrends = await Finance.aggregate([
         { $match: matchStage },
         {

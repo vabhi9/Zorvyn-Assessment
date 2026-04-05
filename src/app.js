@@ -2,10 +2,10 @@ import express from 'express';
 import cookieParser from 'cookie-parser';
 import dotenv from 'dotenv';
 import authRouter from './routes/auth.routes.js';
-import adminRouter from './routes/admin.routes.js';
+import adminRouter from './routes/user.routes.js';
 import financeRouter from './routes/finance.routes.js'
 import dashboardRouter from './routes/dashboard.routes.js';
-import { errorHandler } from './middleware/error.middleware.js';
+import { errorHandler } from './middlewares/error.middleware.js';
 
 dotenv.config({
     path: './.env',

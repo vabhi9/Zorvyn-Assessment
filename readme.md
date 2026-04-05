@@ -1,129 +1,150 @@
-                      Finance Data Processing and Access Control Backend
+                        Finance Management Backend (RBAC System)
 
-Hi Team, Thank you for the opportunity to work on this assignment. It helped me strengthen my understanding of backend development, especially in areas like API design, access control, and data handling. I tried my best to cover all the aspects and Instructions mentioned in the Description.
+This project was developed as part of the Zorvyn Fintech assessment.  
+It demonstrates backend development skills including API design, role-based access control, and structured data handling.
 
-Now Let's Move forward to show what I built:
+# Table of Contents:
+1.  Project Overview
+2.  Tech Stack
+3.  Packages & Dependencies I Used in this Project:
+4.  Features
+5.  Project Structure
+6.  Setup & Installation
+7.  API Routes
+8.  Response & Error Handling
+9.  Assumptions
+10. Optional Enhancements Implemented
+11. Testing
+12. Final Note
 
-1.  Project overview
-    I've Developed the Role-Based Finance Management System, in which there are total 3 roles,
+## 1. Project overview
+    This is a Role-Based Finance Management System built for the Zorvyn Fintech assessment.
 
+    It Supporst three user Roles:
         A.   Viewer
             - The Viewer can only view their own financial records
             - Has Access to Personalized Dashboard
-            - I've implemented two way Security in it first one in the Authentication   middleware itself and the another one a role Middleware for an Extra Check.
 
         B.  Analyst
-            Can:
-                - The Analyst only have the access to View their own Financial records
-                - view all the Users
-                - their Records and their activities.
-
-            Cannot:
-                but can not access to create/delete/update users
-                and also cannot create/delete & modify financial records.
+            Can view all the users and their financial records
+            Cannot create, delete or update users or Financial Records
 
         C. Admin
-            The Admin have the full control over the System. Admin can Create, Delete Update the users. Admin is the only entity which is responsile to create, delete, update, filter all the financial Records.
+            Full Access
+            create/delete/update users and their Financial records
 
-2. Packages & Depencencies I Used in this Project:
+## 2. Tech stack:
+    i. Runtime : Node.js
+    ii. Backend : Express.js
+    iii. Database : MongoDB (Mongoose)
+
+## 3. Packages & Dependencies I Used in this Project:
+    - bcrypt
     - cookie-parser
-    - express-validator
     - dotenv
     - express
     - express-validator
     - mongoose
     - jsonwebtoken
 
-2.  Features
-    A. Role-Based Access Control
-    B. JWT-based Authentication
-    C. Financial Records CRUD operations
-    D. Dashboard with aggregated insights: - Total income - Total expenses - Net balance - Category-wise data - Recent activity - Monthly trends
-    E. Soft Delete functionality implemented using 'isDeleted' flag in Schema
-    F. Handeling aynnchronous Operation by using utility 'src/utils/asyncHandler.js'
-    F. Structured API design using a pre-defined utility 'src/utils/ApiResponse.js'
-    G. Error handling using custom utility class using a pre-defined utility 'src/utils/ApiError.js'
-    H. Middleware Grouping for cleaner Coding Practices
+## 4. Features
+    - Role-Based Access Control
+    - JWT-based Authentication
+    - Financial Records CRUD operations
+    - Dashboard with aggregated insights:
+        - Total income
+        - Total expenses
+        - Net balance
+        - Category-wise data
+        - Recent activity
+        - Monthly trends
+    - Soft Delete functionality implemented using 'isDeleted' flag in Schema
+    - Async error handling (`asyncHandler`)
+    - Structured API responses (`ApiResponse`)
+    - Custom error handling (`ApiError`)
+    - Clean middleware architecture
 
-3.  Tech stack:
-    i. Backend : I've used Express as the Core Framework
-    ii. Runtime : Node.js is the Runtime Environment
-    iii. Database : MongoDB is the Database
-    iv. Authentication : For Authentication, I've implemented JWT
+## 5. Project Structure: 
+        src/
+        ├── controllers/
+        ├── db/
+        ├── middlewares/
+        ├── models/
+        ├── routes/
+        ├── services/
+        ├── utils/
+        ├── validations/
+        ├── index.js (entry point)
+        └── app.js
 
-4.  Setup steps
-    After sucessfully download the program from Github,
-        i.   Create a `.env` file based on `.env.example` and provide your own values.
-        i.   Add all the Required Environment Variables in .env file
-        ii.  run 'npm install' in the terminal to install all the dependencies
-        iii. npm 'run start' to start the Developement Server.
+## 6.Setup & Installation Steps
+    i.   Clone the Repository
+    ii.  Create a `.env` file based on `.env.example`
+    iii. Run `npm install` in the terminal to install all the dependencies
+    iv. `npm run start` to start the Developement Server.
 
-The Admin Seeding Part:
-I've developed the system in such a way soo that, after run 'npm start'.
-It will automatically creates the Admin in the DB, who have the complete access over the System (If not already present in DB).
+### The Admin Seeding Part:
+On server startup, an admin user is automatically created if not already present in the database.
 
-5.  API Route List:
-    Routes are divided into 4 categories and each category have their own perefix:
+## 7. API Routes
+### (For detailed request/response examples: [API_EXAMPLES.md](./API_EXAMPLES.md))
 
-        i. /auth
-            i.i /auth/login --> Accessible for everyone and it is used for Login to any user.
+### Auth
 
-        ii. /admin --> Only Admin accessible routes except one which is '/admin/getAllUsers'
+- `POST /auth/login` -> Login user
 
-            ii.i '/admin/getAllUsers' --> Admin can access all the users and can also manage them here.
+### user (access by admin only)
 
-            ii.ii '/admin/registerNewUser' --> Only accessible by the admin to create new users.
+- `GET /admin/getAllUsers`
+- `POST /admin/registerNewUser`
+- `PATCH /admin/updaterole/:id`
+- `PATCH /admin/updatestatus/:id`
+- `DELETE /admin/delete/:id`
 
-            ii.iii '/admin/updaterole/:id' --> use to update the Role of user with unique   MongoDB ID, from Viewer to analyst or vice versa.
+### Finance (Admin Only)
 
-            ii.iv '/admin/updatestatus/:id' --> use to update the Status of user with unique MongoDB ID, from active to inactive or vice versa.
+- `GET /finance/getRecords`
+- `POST /finance/createRecords`
+- `PATCH /finance/updateRecords/:id`
+- `DELETE /finance/deleteRecords/:id`
 
-            ii.v '/admin/delete/:id' --> use to delete any user, follow up with their unique MongoDB ID.
+### Dashboard
+- `GET /dashboard/getDashboard`  
+    It Returns role-based dashboard data (varies for Viewer, Analyst, Admin)
 
-        iii. /finance --> Strictly Accessible by the admin, not even analyst
-            iii.i   '/finance/getRecords' --> Get all records (with & without custom filters)
-            Eg. 'http://localhost:4000/finance/getRecords/?type=income&category=Food'
-            iii.ii  '/finance/createRecords' --> to Create record
-            iii.iii '/finance/updateRecords/:id' --> for Update record
-            iii.iv  '/finance/deleteRecords/:id' --> for Delete record
 
-        iv. /dashboard --> Can be access by user of any role, but represent different data to different types of Users.
+## 8.  Response & Error Handling:
+    - Centralized error handling using `ApiError`
+    - Consistent API responses using `ApiResponse`
+    - Async error handling using `asyncHandler`
+    - Proper HTTP status codes used throughout
 
-            iv.i '/dashboard/getDashboard' --> This is the same route accessible for all types of users, but It represents different data to the users, on the basis of their Role.
-
-6.  Assumption --> GPT, I can't remember, If you find add by your own.
+## 9.  Assumption
     i. Each user has a predefined role: admin, analyst, or viewer
     ii. Financial records are associated with users via userId
-    iii. Soft delete is implemented using an isDeleted flag instead of permanent deletion
+    iii. Soft delete is implemented using an isDeleted flag instead of permanen deletion
     iv. Authentication is handled using JWT tokens
     v. Admin is responsible for managing users and records
 
-7.  Validation & Error Handling:
-    - Input validation is implemented using middleware
-    - Custom error handling is implemented using a utility: 'src/utils/ApiError.js', in which I've used the Error Class of Node.JS.
+## 10.  Optional Enhancements Implemented
+The following additional features were implemented to improve completeness:
 
-    - Proper HTTP status codes are used for all responses
+- JWT Authentication & Authorization
+- Role-Based Access Control (RBAC)
+- Soft Delete functionality
+- Structured API responses
+- Clean architecture
+- Rate Limiting
 
-8. Optional Enhancements Implemented
-
-Although optional, the following features are included, because App Looks Incomplete without it:
-    - JWT-based Authentication & Authorization
-    - Role-based access control (RBAC)
-    - Soft Delete functionality
-    - Structured API responses
-    - Clean project architecture
-
-9. Testing:
-
-This project can be extended with:
-    - Unit Testing using Jest
-    - Integration Testing using Supertest
+## 11. Testing:
+This project can be extended with: 
+- Unit Testing using Jest 
+- Integration Testing using Supertest
 
 Due to time constraints, full test coverage is not implemented, but the architecture supports easy integration of testing.
 
-
-* Final Note
-    This project focuses on:
+## 12. Final Note
+  This project focuses on:
     - Clean backend design
     - Logical access control
     - Maintainable code structure

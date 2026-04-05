@@ -1,9 +1,16 @@
 import { User } from '../models/user.model.js';
 import { Finance } from '../models/financial.model.js';
+import { ApiResponse } from '../utils/ApiResponse.js';
+import { ApiError } from '../utils/ApiError.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
+import { paginate } from '../utils/paginate.js';
 
 const createRecord = asyncHandler(async (req, res) => {
     const { userId, amount, type, category, date, notes } = req.body;
+
+    if (!amount || !type || !category) {
+        throw new ApiError(400, 'Amount, type and category are required');
+    }
 
     const record = await Finance.create({
         userId,
@@ -14,15 +21,11 @@ const createRecord = asyncHandler(async (req, res) => {
         notes,
     });
 
-    if (!amount || !type || !category) {
-        throw new ApiError(400, 'Amount, type and category are required');
-    }
-
     return res.status(201).json(new ApiResponse(201, record, 'Record created successfully'));
 });
 
-const getRecords = async (req, res) => {
-    const { type, category, startDate, endDate } = req.query;
+const getRecords = asyncHandler(async (req, res) => {
+    const { type, category, startDate, endDate, page, limit } = req.query;
 
     const user = req.user;
 
@@ -71,17 +74,18 @@ const getRecords = async (req, res) => {
         }
     }
 
-    const records = await Finance.find(filter).sort({ date: -1 });
+    const result = await paginate(Finance, filter, {
+        page,
+        limit,
+        sort: { date: -1 },
+    });
+
     return res
         .status(200)
         .json(
-            new ApiResponse(
-                200,
-                { count: records.length, records },
-                'Records fetched successfully',
-            ),
+            new ApiResponse(200, { count: result.length, result }, 'Records fetched successfully'),
         );
-};
+});
 
 const updateRecord = asyncHandler(async (req, res) => {
     const record = await Finance.findById(req.params.id);
@@ -105,7 +109,7 @@ const deleteRecord = asyncHandler(async (req, res) => {
     const record = await Finance.findByIdAndDelete(req.params.id);
 
     if (!record) {
-        return res.status(404).json({ message: 'Record not found' });
+        throw new ApiError(404, 'Record not found')
     }
 
     return res.status(200).json(new ApiResponse(200, null, 'Record deleted successfully'));

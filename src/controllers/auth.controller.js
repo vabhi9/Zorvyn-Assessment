@@ -1,6 +1,3 @@
-import dotenv from 'dotenv';
-dotenv.config({ path: './.env' });
-
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcrypt';
 import { User } from '../models/user.model.js';
@@ -35,11 +32,11 @@ const loginUser = asyncHandler(async (req, res) => {
 
     res.cookie('token', token, {
         httpOnly: true,
-        secure: false,
+        secure: process.env.NODE_ENV === 'production',
         sameSite: 'strict',
     });
 
-    return res.status(200).json(new ApiResponse(200, null, 'Login successful'));
+    return res.status(200).json(new ApiResponse(200, { token }, 'Login successful'));
 });
 
 export { loginUser };
