@@ -6,7 +6,7 @@ import { registerUser, getAllUsers, updateUserStatus, updateUserRole, deleteUser
 import { validateRegisterUser, validateUpdateRole, validateUpdateStatus, validateDeleteUser } from '../validations/admin.validation.js';
 
 const router = Router();
-const adminandanalyst = [authMiddleware, roleMiddleware('admin', 'analyst')];
+const adminandAnalyst = [authMiddleware, roleMiddleware('admin', 'analyst')];
 const adminOnly = [authMiddleware, roleMiddleware('admin')];
 const registerValidation = [validateRegisterUser, validate];
 const roleValidation = [validateUpdateRole, validate];
@@ -14,10 +14,10 @@ const statusValidation = [validateUpdateStatus, validate];
 const deleteValidation = [validateDeleteUser, validate];
 
 
-router.get('/getAllUsers', adminandanalyst, getAllUsers);
+router.get('/getAllUsers', adminandAnalyst, getAllUsers);
 router.post('/registerNewUser', adminOnly, registerValidation, registerUser);
-router.patch('/updaterole/:id', roleValidation, updateUserRole);
-router.patch('/updatestatus/:id', statusValidation, updateUserStatus);
-router.delete('/delete/:id', deleteValidation, deleteUser);
+router.patch('/updaterole/:id', adminOnly, roleValidation, updateUserRole);
+router.patch('/updatestatus/:id', adminOnly, statusValidation, updateUserStatus);
+router.delete('/delete/:id', adminOnly, deleteValidation, deleteUser);
 
 export default router;
