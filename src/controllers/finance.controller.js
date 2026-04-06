@@ -80,22 +80,15 @@ const getRecords = asyncHandler(async (req, res) => {
         sort: { date: -1 },
     });
 
-    return res
-        .status(200)
-        .json(
-            new ApiResponse(200, { count: result.length, result }, 'Records fetched successfully'),
-        );
+    return res.status(200).json(new ApiResponse(200, result, 'Records fetched successfully'));
 });
 
 const updateRecord = asyncHandler(async (req, res) => {
+    if (!req.params.id) throw new ApiError(400, 'Record ID is required');
     const record = await Finance.findById(req.params.id);
 
     if (!record) {
         throw new ApiError(404, 'Record not found');
-    }
-
-    if (record.userId.toString() === req.user.id) {
-        throw new ApiError(403, 'Not allowed');
     }
 
     Object.assign(record, req.body);
@@ -106,10 +99,15 @@ const updateRecord = asyncHandler(async (req, res) => {
 });
 
 const deleteRecord = asyncHandler(async (req, res) => {
-    const record = await Finance.findByIdAndDelete(req.params.id);
+    if (!req.params.id) throw new ApiError(400, 'Record ID is required');
+    const record = await Finance.findByIdAndUpdate(
+        req.params.id,
+        { isDeleted: true },
+        { new: true },
+    );
 
     if (!record) {
-        throw new ApiError(404, 'Record not found')
+        throw new ApiError(404, 'Record not found');
     }
 
     return res.status(200).json(new ApiResponse(200, null, 'Record deleted successfully'));

@@ -38,7 +38,7 @@ const getAllUsers = asyncHandler(async (req, res) => {
 
     return res
         .status(200)
-        .json(new ApiResponse(200, { count: result.length, result }, 'Users fetched successfully'));
+        .json(new ApiResponse(200, result , 'Users fetched successfully'));
 });
 
 const updateUserStatus = asyncHandler(async (req, res) => {

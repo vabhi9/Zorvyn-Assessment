@@ -126,6 +126,8 @@ On server startup, an admin user is automatically created if not already present
     iv. Authentication is handled using JWT tokens
     v. Admin is responsible for managing users and records
 
+### Note: Token is returned in response body for testing convenience. In production,    the httpOnly cookie alone is sufficient.
+
 ## 10.  Optional Enhancements Implemented
 The following additional features were implemented to improve completeness:
 
